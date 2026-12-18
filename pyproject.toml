@@ -1,0 +1,13 @@
+[project]
+name = "canopy-shift"
+version = "0.1.0"
+description = "Tree-canopy segmentation in VHR aerial tiles under date/sensor shift (PyTorch)"
+requires-python = ">=3.9"
+dependencies = ["numpy", "scipy", "scikit-image", "torch", "matplotlib"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["canopy"]

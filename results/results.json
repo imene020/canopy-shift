@@ -1,0 +1,88 @@
+{
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "train_tiles": 400,
+  "test_tiles": 100,
+  "results": {
+    "2020_summer_A": {
+      "source only": {
+        "IoU": 0.994,
+        "IoU_sd": 0.001,
+        "ECE": 0.023
+      },
+      "augmentation": {
+        "IoU": 0.951,
+        "IoU_sd": 0.021,
+        "ECE": 0.022
+      }
+    },
+    "2023_spring_B": {
+      "source only": {
+        "IoU": 0.001,
+        "IoU_sd": 0.0,
+        "ECE": 0.07
+      },
+      "histogram matching": {
+        "IoU": 0.698,
+        "IoU_sd": 0.024,
+        "ECE": 0.022
+      },
+      "AdaBN (no labels)": {
+        "IoU": 0.823,
+        "IoU_sd": 0.013,
+        "ECE": 0.025
+      },
+      "augmentation": {
+        "IoU": 0.254,
+        "IoU_sd": 0.024,
+        "ECE": 0.045
+      },
+      "augmentation + AdaBN": {
+        "IoU": 0.753,
+        "IoU_sd": 0.002,
+        "ECE": 0.027
+      },
+      "fine-tune, 5 labelled tiles": {
+        "IoU": 0.89,
+        "IoU_sd": 0.007,
+        "ECE": 0.007
+      }
+    },
+    "2017_autumn_C": {
+      "source only": {
+        "IoU": 0.003,
+        "IoU_sd": 0.001,
+        "ECE": 0.069
+      },
+      "histogram matching": {
+        "IoU": 0.035,
+        "IoU_sd": 0.012,
+        "ECE": 0.083
+      },
+      "AdaBN (no labels)": {
+        "IoU": 0.12,
+        "IoU_sd": 0.027,
+        "ECE": 0.105
+      },
+      "augmentation": {
+        "IoU": 0.133,
+        "IoU_sd": 0.082,
+        "ECE": 0.059
+      },
+      "augmentation + AdaBN": {
+        "IoU": 0.464,
+        "IoU_sd": 0.089,
+        "ECE": 0.054
+      },
+      "fine-tune, 5 labelled tiles": {
+        "IoU": 0.91,
+        "IoU_sd": 0.005,
+        "ECE": 0.009
+      }
+    }
+  },
+  "runtime_s": 452
+}
