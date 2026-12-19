@@ -17,7 +17,7 @@ Everything runs on procedurally generated VHR tiles with pixel-exact canopy mask
   - *fine-tuning on 5 labelled target tiles*
 - **Metrics:** canopy IoU and pixel calibration error (ECE), 3 seeds, 100 test tiles per domain.
 
-## Results (`python run_all.py`, ~8 min on CPU)
+## Results
 
 | method | 2020 summer (same date) | 2023 spring (new sensor) | 2017 autumn (new season) |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Everything runs on procedurally generated VHR tiles with pixel-exact canopy mask
 ![examples](results/examples.png)
 
 **What it shows**
-1. A model that is near-perfect on its own campaign (IoU 0.99) can find **no trees at all** on the next one. Accuracy on the training date says nothing about a new date.
+1. A model that is near-perfect on its own campaign (IoU 0.99) can find **no trees at all** on the next one. Accuracy on the training date does not predict accuracy on a new one.
 2. When the shift is radiometric (sensor, colour balance, resolution), **label-free fixes recover most of it**: AdaBN alone reaches 0.82.
 3. When the shift is **phenological** (leaf colour changes), radiometric fixes fail (≤ 0.46): the model learned "green texture = tree", and lawns stay green while trees do not. **Five labelled tiles from the new date bring IoU to 0.91.**
 4. Practical rule for an operational canopy map: check every new campaign with a handful of hand-labelled tiles before trusting it, and budget a few labels per new season or sensor.
@@ -41,9 +41,12 @@ Everything runs on procedurally generated VHR tiles with pixel-exact canopy mask
 - Synthetic tiles: real orthophotos add occlusion, tall-building shadows, mixed species and JPEG artefacts. The next step is the same protocol on real multi-date orthophotos (e.g. IGN BD ORTHO / open city orthophotos) with QGIS/GDAL/Rasterio I/O.
 - Add a near-infrared band (NDVI makes phenology shifts much easier), larger backbones (SegFormer), and uncertainty-based selection of which tiles to label.
 
-## Run
+## Reproducing the results
+
 ```bash
-pip install -e .
-pytest -q          # 7 tests
-python run_all.py  # writes results/
+pip install -e . pytest
+pytest -q
+python run_all.py
 ```
+
+`run_all.py` takes about 8 minutes on a CPU and writes the tables and figures to `results/`.
